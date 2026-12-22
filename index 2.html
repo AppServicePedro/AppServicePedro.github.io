@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grana Clara — seu dinheiro, sem complicação</title>
+<meta name="description" content="Grana Clara: controle financeiro por conversa para Windows. Conte o que gastou e o app organiza tudo: painel, calendário, cartões, vales, metas e radar de assinaturas.">
+<meta name="theme-color" content="#090F0D">
+<meta property="og:title" content="Grana Clara — seu dinheiro, sem complicação">
+<meta property="og:description" content="Controle financeiro por conversa para Windows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322C47A'/%3E%3Cpath d='M32 12a14 14 0 0 0-8 25.5V44h16v-6.5A14 14 0 0 0 32 12z' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M26 50h12' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='32' y='33' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E$%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#090F0D; --bg2:#0B1210; --card:#0F1714; --card2:#121C18; --border:#1B2822; --border2:#28392F;
+  --text:#E8F1EC; --muted:#8A9C93; --primary:#22C47A; --primary2:#1AA866; --teal:#0EA5A4;
+  --red:#F87171; --amber:#FBBF24; --blue:#38BDF8; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad{background:linear-gradient(90deg,var(--primary),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(9,15,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem}
+.brand small{display:block;font-size:.72rem;color:var(--primary);font-weight:600;margin-top:-4px}
+.links{display:flex;gap:28px;color:var(--muted);font-weight:600;font-size:.95rem}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:12px;font-weight:700;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-size:1rem}
+.btn-primary{background:linear-gradient(90deg,var(--primary),var(--teal));color:#fff;box-shadow:0 8px 30px rgba(34,196,122,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(34,196,122,.35)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--primary)}
+.btn-sm{padding:9px 16px;font-size:.9rem}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;padding:90px 0 70px}
+.hero:before{content:"";position:absolute;inset:-200px 0 auto 0;height:700px;background:radial-gradient(600px 300px at 70% 30%,rgba(34,196,122,.18),transparent 70%),radial-gradient(500px 260px at 15% 10%,rgba(14,165,164,.14),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border2);padding:6px 14px;border-radius:999px;font-size:.85rem;color:var(--muted);font-weight:600}
+.pill b{color:var(--primary)}
+h1{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.08;font-weight:800;margin:20px 0 18px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:540px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 14px}
+.meta{color:var(--muted);font-size:.86rem}
+
+/* mockup do app */
+.mock{background:var(--card);border:1px solid var(--border2);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;display:grid;grid-template-columns:150px 1fr;min-height:380px}
+.m-side{background:var(--bg2);border-right:1px solid var(--border);padding:16px 10px}
+.m-brand{display:flex;gap:8px;align-items:center;font-weight:800;font-size:.8rem;margin-bottom:18px}
+.m-sec{font-size:.58rem;color:var(--muted);font-weight:700;letter-spacing:.08em;margin:10px 8px 6px}
+.m-item{font-size:.74rem;color:var(--muted);padding:7px 10px;border-radius:8px;margin-bottom:2px;font-weight:600}
+.m-item.on{background:linear-gradient(90deg,var(--primary),var(--teal));color:#fff}
+.m-main{padding:18px}
+.m-title{font-weight:800;font-size:.95rem}
+.m-sub{font-size:.68rem;color:var(--muted);margin-bottom:12px}
+.m-today{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.m-today b{font-size:1.35rem}
+.m-bar{height:6px;background:var(--border);border-radius:4px;margin-top:6px;width:140px;overflow:hidden}
+.m-bar i{display:block;height:100%;width:38%;background:var(--primary)}
+.m-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.m-kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px}
+.m-kpi small{display:block;font-size:.58rem;color:var(--muted)}
+.m-kpi b{font-size:.78rem}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.66rem;color:var(--muted)}
+.m-box b{color:var(--text);display:block;font-size:.72rem;margin-bottom:6px}
+.donut{width:86px;height:86px;border-radius:50%;margin:4px auto;background:conic-gradient(var(--primary) 0 38%,var(--blue) 0 58%,var(--amber) 0 74%,var(--red) 0 86%,var(--border2) 0)}
+.donut:after{content:"";display:block;width:56px;height:56px;margin:15px;border-radius:50%;background:var(--card2)}
+.sub-line{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+.sub-line:last-child{border:none}
+.up{color:var(--amber)}
+
+/* seções */
+section{padding:80px 0}
+.s-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.s-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.s-head p{color:var(--muted);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;background:rgba(34,196,122,.12);margin-bottom:16px}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.new{font-size:.68rem;font-weight:800;background:rgba(34,196,122,.15);color:#5EEAA8;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:middle}
+
+/* chat */
+.chat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.chat{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.bub{max-width:82%;padding:11px 15px;border-radius:16px;font-size:.95rem}
+.bub.me{align-self:flex-end;background:linear-gradient(90deg,var(--primary),var(--teal));color:#fff;border-bottom-right-radius:4px}
+.bub.bot{align-self:flex-start;background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.checks{list-style:none;display:grid;gap:14px;margin-top:22px}
+.checks li{display:flex;gap:12px;color:var(--muted)}
+.checks li:before{content:"✓";color:var(--primary);font-weight:800}
+.checks b{color:var(--text)}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--teal));color:#fff}
+.step h3{margin:8px 0 6px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* versões */
+.rel{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.rel-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px}
+.rel-item.latest{border-color:var(--primary)}
+.rel-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rel-top b{font-size:1.02rem}
+.rel-top span{color:var(--muted);font-size:.85rem}
+.badge{font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:8px;background:rgba(34,196,122,.15);color:#5EEAA8}
+.rel-item p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.center{text-align:center;margin-top:22px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--primary);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);padding:0 0 16px}
+
+/* download final */
+.final{background:linear-gradient(135deg,rgba(34,196,122,.16),rgba(14,165,164,.08));border:1px solid var(--border2);border-radius:26px;padding:56px 32px;text-align:center}
+.final h2{font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:800;margin-bottom:10px}
+.final p{color:var(--muted);margin-bottom:26px}
+
+footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px}
+footer a:hover{color:var(--text)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  .hero .wrap,.chat-wrap{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:1fr 1fr}
+  .links{display:none}
+}
+@media (max-width:620px){
+  .grid,.steps{grid-template-columns:1fr}
+  .mock{grid-template-columns:1fr}.m-side{display:none}
+  .m-kpis{grid-template-columns:1fr 1fr}
+  .hero{padding:56px 0 40px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Grana Clara, início">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C47A"/><stop offset="1" stop-color="#0A4A33"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M32 12a14 14 0 0 0-8 25.5V44h16v-6.5A14 14 0 0 0 32 12z" fill="none" stroke="#fff" stroke-width="4"/><path d="M26 50h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="32" y="33" font-size="16" font-family="Arial" font-weight="bold" fill="#fff" text-anchor="middle">$</text></svg>
+      <span>Grana Clara<small>sem complicação</small></span>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#recursos">Recursos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#novidades">Novidades</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary btn-sm dl-link" href="https://github.com/AppServicePedro/AppServicePedro.github.io/releases/latest/download/GranaClara.exe">⬇ Baixar</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pill">✨ Versão <b class="ver">mais recente</b> disponível</span>
+      <h1>Seu dinheiro, <span class="grad">sem complicação</span>.</h1>
+      <p class="lead">Conte o que gastou como se fosse uma conversa. A Clara organiza tudo: quanto você pode gastar hoje, para onde foi o dinheiro, contas, cartões, vales e metas.</p>
+      <div class="cta">
+        <a class="btn btn-primary dl-link" href="https://github.com/AppServicePedro/AppServicePedro.github.io/releases/latest/download/GranaClara.exe">⬇ Baixar para Windows</a>
+        <a class="btn btn-ghost" href="#recursos">Ver recursos</a>
+      </div>
+      <p class="meta">Windows 10 e 11 · <span class="size">GranaClara.exe</span> · Atualiza sozinho</p>
+    </div>
+
+    <div class="mock reveal" role="img" aria-label="Ilustração da tela de Painel do Grana Clara">
+      <div class="m-side">
+        <div class="m-brand"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#22C47A"/><text x="32" y="42" font-size="30" font-family="Arial" font-weight="bold" fill="#fff" text-anchor="middle">$</text></svg>Grana Clara</div>
+        <div class="m-sec">PRINCIPAL</div>
+        <div class="m-item">💬 Conversa</div>
+        <div class="m-item on">📊 Painel</div>
+        <div class="m-item">🗓️ Calendário</div>
+        <div class="m-item">📋 Lançamentos</div>
+        <div class="m-sec">ORGANIZAÇÃO</div>
+        <div class="m-item">🏦 Contas</div>
+        <div class="m-item">💳 Cartões</div>
+        <div class="m-item">🎟️ Vales</div>
+        <div class="m-item">🎯 Metas</div>
+      </div>
+      <div class="m-main">
+        <div class="m-title">Visão geral</div>
+        <div class="m-sub">Para onde está indo seu dinheiro, de um jeito simples.</div>
+        <div class="m-today">
+          <div><small style="color:var(--primary);font-size:.6rem;font-weight:700">HOJE VOCÊ PODE GASTAR</small><br><b>R$ 192,86</b></div>
+          <div style="text-align:right;font-size:.62rem;color:var(--muted)">Já saiu hoje: R$ 34,90<div class="m-bar"><i></i></div></div>
+        </div>
+        <div class="m-kpis">
+          <div class="m-kpi"><small>Entradas</small><b style="color:#34D399">R$ 3.000</b></div>
+          <div class="m-kpi"><small>Saídas</small><b style="color:var(--red)">R$ 1.842</b></div>
+          <div class="m-kpi"><small>Guardado</small><b style="color:var(--blue)">R$ 300</b></div>
+          <div class="m-kpi"><small>Saldo</small><b>R$ 1.158</b></div>
+        </div>
+        <div class="m-row">
+          <div class="m-box"><b>Para onde foi</b><div class="donut"></div></div>
+          <div class="m-box"><b>📡 Radar de assinaturas</b>
+            <div class="sub-line"><span>Netflix</span><span>R$ 44,90</span></div>
+            <div class="sub-line"><span>Spotify</span><span class="up">R$ 23,90 ▲</span></div>
+            <div class="sub-line"><span>Academia</span><span>R$ 99,90</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2>Tudo o que você precisa, <span class="grad">num lugar só</span></h2>
+      <p>Feito para quem quer organizar o dinheiro sem planilha e sem perder tempo.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ico">💬</div><h3>Converse com a Clara</h3><p>“gastei 30 no mercado”, “recebi 2500 de salário”. Ela entende, categoriza e aprende com você.</p></div>
+      <div class="card reveal"><div class="ico">📊</div><h3>Painel claro</h3><p>Quanto você pode gastar hoje, entradas, saídas, termômetro do mês e para onde foi cada real.</p></div>
+      <div class="card reveal"><div class="ico">📡</div><h3>Radar de assinaturas <span class="new">NOVO</span></h3><p>Encontra cobranças que se repetem todo mês e avisa quando alguma ficou mais cara.</p></div>
+      <div class="card reveal"><div class="ico">💳</div><h3>Cartões e faturas</h3><p>Fechamento, vencimento e parcelas. Importe a fatura em PDF e confira tudo de uma vez.</p></div>
+      <div class="card reveal"><div class="ico">🎟️</div><h3>Vales e contas</h3><p>VR, VA e seus bancos com saldo real, para saber exatamente onde está cada real.</p></div>
+      <div class="card reveal"><div class="ico">🎯</div><h3>Metas e contas fixas</h3><p>Acompanhe quanto falta para cada meta. Contas fixas entram sozinhas e geram lembretes.</p></div>
+      <div class="card reveal"><div class="ico">🗓️</div><h3>Calendário</h3><p>Veja o que vence em cada dia, o que já foi pago e o que está atrasado.</p></div>
+      <div class="card reveal"><div class="ico">☁️</div><h3>Google Drive</h3><p>Opcional: guarde os dados no seu Drive e use em mais de um computador.</p></div>
+      <div class="card reveal"><div class="ico">🔒</div><h3>Privacidade e segurança</h3><p>Dados no seu computador, PIN para abrir, botão para esconder valores e atualizações verificadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap chat-wrap">
+    <div class="reveal">
+      <div class="s-head" style="text-align:left;margin:0">
+        <h2>Lançar um gasto leva <span class="grad">5 segundos</span></h2>
+        <p>Nada de formulário. Escreva do seu jeito e pronto.</p>
+      </div>
+      <ul class="checks">
+        <li><span><b>Entende linguagem natural</b>: valores, datas, parcelas e formas de pagamento.</span></li>
+        <li><span><b>Aprende suas categorias</b>: ensinou uma vez, ela lembra.</span></li>
+        <li><span><b>Atalho Ctrl+N</b>: lançamento rápido em qualquer tela.</span></li>
+      </ul>
+    </div>
+    <div class="chat reveal" aria-label="Exemplo de conversa com a Clara">
+      <div class="bub me">gastei 45 no ifood ontem</div>
+      <div class="bub bot">Anotado! 🍔 <b>Alimentação</b> · R$ 45,00 · ontem.</div>
+      <div class="bub me">quanto posso gastar hoje?</div>
+      <div class="bub bot">Hoje você pode gastar <b>R$ 192,86</b> e ainda fechar o mês dentro da meta. 💚</div>
+      <div class="bub me">netflix 44,90 todo dia 10</div>
+      <div class="bub bot">Feito! Netflix entrou nas contas fixas. Te aviso antes de vencer. 🔔</div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2>Comece em <span class="grad">3 passos</span></h2>
+      <p>Sem instalação complicada.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Baixe</h3><p>Clique em “Baixar para Windows” e salve o <b>GranaClara.exe</b> numa pasta do seu computador.</p></div>
+      <div class="step reveal"><h3>Abra</h3><p>Dê dois cliques. Um tutorial rápido mostra onde fica cada coisa.</p></div>
+      <div class="step reveal"><h3>Converse</h3><p>Responda às perguntas da Clara (nome, renda e contas fixas) e o app fica pronto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="novidades">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <h2>Novidades</h2>
+      <p>O app avisa e se atualiza sozinho quando sai versão nova.</p>
+    </div>
+    <div class="rel" id="releases" aria-live="polite">
+      <div class="rel-item latest"><div class="rel-top"><b>Grana Clara</b><span class="badge">Mais recente</span></div><p>Veja todas as versões na página de versões.</p></div>
+    </div>
+    <div class="center"><a class="btn btn-ghost btn-sm" href="https://github.com/AppServicePedro/AppServicePedro.github.io/releases">Ver todas as versões</a></div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <div class="s-head reveal"><h2>Dúvidas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>O Windows mostrou “O Windows protegeu o computador”. É seguro?</summary><p>Esse aviso (SmartScreen) aparece para programas novos que ainda não têm assinatura digital. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Baixe sempre por este site ou pela página oficial de versões.</p></details>
+      <details><summary>Onde ficam os meus dados?</summary><p>No seu computador. Se você quiser, pode conectar o seu Google Drive para guardar uma cópia e usar em outro PC. Veja a <a href="privacidade.html" style="color:var(--primary)">Política de Privacidade</a>.</p></details>
+      <details><summary>Como atualizo o app?</summary><p>Não precisa fazer nada: ao abrir, o Grana Clara confere se saiu versão nova e pergunta se você quer atualizar. Em Ajustes &gt; Atualizações você também vê todas as versões e pode voltar para uma anterior.</p></details>
+      <details><summary>Funciona no celular ou no Mac?</summary><p>Por enquanto, só no Windows 10 e 11.</p></details>
+      <details><summary>Posso usar com outra pessoa?</summary><p>Sim. Em Ajustes &gt; Pessoas, cada lançamento diz quem gastou e quem paga, e o Painel mostra quem deve para quem.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Pronto para ter <span class="grad">clareza</span> no seu dinheiro?</h2>
+      <p>Baixe agora e comece em 2 minutos.</p>
+      <a class="btn btn-primary dl-link" href="https://github.com/AppServicePedro/AppServicePedro.github.io/releases/latest/download/GranaClara.exe">⬇ Baixar para Windows</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> Grana Clara</span>
+    <nav aria-label="Rodapé">
+      <a href="privacidade.html">Privacidade</a>
+      <a href="termos.html">Termos de uso</a>
+      <a href="https://github.com/AppServicePedro/AppServicePedro.github.io/releases">Versões</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var REPO = "AppServicePedro/AppServicePedro.github.io";
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // animação ao rolar
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add("show"); }); }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+  function resumo(body) {
+    var linhas = (body || "").split(/\r?\n/).map(function (l) { return l.replace(/^[#>*\-\s]+/, "").replace(/\*\*|`/g, "").trim(); })
+      .filter(function (l) { return l && !/^sha-?256/i.test(l) && l !== "---"; });
+    var t = linhas.join(" ");
+    return t.length > 220 ? t.slice(0, 220).trim() + "…" : t;
+  }
+  function data(iso) { if (!iso) return ""; var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR"); }
+
+  // versões direto do GitHub (se falhar, a página continua funcionando com os links fixos)
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=6", { headers: { "Accept": "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rels) {
+      rels = (rels || []).filter(function (r) { return !r.draft && !r.prerelease; });
+      if (!rels.length) return;
+      var ultima = rels[0], tag = (ultima.tag_name || "").replace(/^v/i, "");
+      document.querySelectorAll(".ver").forEach(function (el) { el.textContent = tag; });
+      var exe = (ultima.assets || []).filter(function (a) { return /^GranaClara\.exe$/i.test(a.name); })[0];
+      if (exe && exe.size) {
+        document.querySelectorAll(".size").forEach(function (el) { el.textContent = "GranaClara.exe · " + (exe.size / 1048576).toFixed(1).replace(".", ",") + " MB"; });
+      }
+      document.getElementById("releases").innerHTML = rels.slice(0, 4).map(function (r, i) {
+        return '<div class="rel-item' + (i === 0 ? ' latest' : '') + '"><div class="rel-top"><b>Grana Clara ' + esc((r.tag_name || "").replace(/^v/i, "")) + '</b>'
+          + (i === 0 ? '<span class="badge">Mais recente</span>' : '') + '<span>' + esc(data(r.published_at)) + '</span></div>'
+          + '<p>' + esc(resumo(r.body) || "Melhorias e correções.") + '</p></div>';
+      }).join("");
+    })
+    .catch(function () { /* sem internet ou limite do GitHub: mantém o conteúdo padrão */ });
+})();
+</script>
+</body>
+</html>
